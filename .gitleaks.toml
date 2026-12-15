@@ -3,6 +3,8 @@
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Course lesson texts"
+[allowlist]
+description = "Course lesson texts and image tags with a commit SHA"
 paths = ['''^lessons/''', '''^README\.md$''']
+regexTarget = "line"
+regexes = ['''ghcr\.io/[a-z0-9-]+/conduit-(api|web):[0-9a-f]{40}''']

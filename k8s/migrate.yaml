@@ -1,0 +1,21 @@
+# The migrations run once, as a Job, and not in every copy of the API.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: conduit
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: ghcr.io/adina-2707/conduit-api:ab5ce2def136703f09cdff9384e6aa7abc8e5437
+          command: ["python", "-m", "alembic", "-c", "alembic.ini", "upgrade", "head"]
+          envFrom:
+            - secretRef:
+                name: conduit
+          env:
+            - name: POSTGRES_HOST
+              value: db

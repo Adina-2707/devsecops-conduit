@@ -1,0 +1,10 @@
+# One node. Port 8081 on this laptop leads to port 30080 of the node.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: conduit
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8081
+        listenAddress: "127.0.0.1"

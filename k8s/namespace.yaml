@@ -1,0 +1,5 @@
+# A folder in the cluster for everything of Conduit.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: conduit

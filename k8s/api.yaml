@@ -1,0 +1,39 @@
+# The API: two copies behind one name, api:8000.
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: conduit
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: conduit
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/adina-2707/conduit-api:ab5ce2def136703f09cdff9384e6aa7abc8e5437
+          command: ["uvicorn", "conduit.app:app"]
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: conduit
+          env:
+            - name: POSTGRES_HOST
+              value: db
