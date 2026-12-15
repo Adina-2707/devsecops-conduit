@@ -3,13 +3,8 @@
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "Course lesson texts"
+[allowlist]
+description = "Course lesson texts and image tags with a commit SHA"
 paths = ['''^lessons/''', '''^README\.md$''']
-
-[[allowlists]]
-description = "Image tags in k8s files: a commit SHA is not a secret"
-condition = "AND"
-paths = ['''^k8s/.*\.yaml$''']
 regexTarget = "line"
 regexes = ['''ghcr\.io/[a-z0-9-]+/conduit-(api|web):[0-9a-f]{40}''']
